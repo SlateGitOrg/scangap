@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scangap"
+version = "0.1.0"
+description = "Time-to-remediate from periodic scans, treating each fix date as interval-censored (Turnbull) with SLA compliance reported as bounds."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "scangap contributors" }]
+keywords = ["vulnerability-management", "survival-analysis", "interval-censoring", "remediation-sla"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+scangap = "scangap.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scangap"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
